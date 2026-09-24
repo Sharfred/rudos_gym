@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Archivos de entorno
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Uploads (archivos subidos por usuarios)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Cache
+storage/cache/*
+!storage/cache/.gitkeep

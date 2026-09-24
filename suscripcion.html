@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rudo's Gym - Mi Suscripción</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navegación Principal -->
+    <div class="nav-fondo">
+        <table class="nav-tabla">
+            <tr>
+                <td class="logo-celda"><a href="index.html"><strong>RUDO'S</strong> <em>GYM</em></a></td>
+                <td><a href="index.html">Inicio</a></td>
+                <td><a href="perfil.html">Perfil</a></td>
+                <td class="activo"><a href="suscripcion.html">Suscripción</a></td>
+                <td><a href="seguimiento.html">Seguimiento</a></td>
+                <td><a href="logros.html">Logros</a></td>
+                <td><a href="tienda.html">Tienda</a></td>
+                <td><a href="chat.html">Chat</a></td>
+                <td><a href="login.html">Ingresar</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Encabezado y Estado de Suscripción -->
+    <div class="seccion contenedor">
+        <h1>Mi Suscripción</h1>
+        <p>Gestiona tu membresía y revisa tu historial de pagos</p>
+        <hr>
+
+        <!-- Tarjeta de Suscripción Activa -->
+        <div class="estado-suscripcion">
+            <h2>Plan Trimestral</h2>
+            <p><strong>Estado: </strong><strong class="badge badge-activo">ACTIVA</strong></p>
+            <p><strong>Inicio:</strong> 01 de julio, 2026</p>
+            <p><strong>Vencimiento:</strong> 01 de octubre, 2026</p>
+            <p><strong>Precio:</strong><em> $1,200.00 MXN</em></p>
+            <p class="texto-pequeno texto-gris">Tu suscripción se renueva en 7 días</p>
+        </div>
+
+        <!-- Alerta de Renovación Próxima -->
+        <div class="motivacion">
+            <p>⚠️ Tu suscripción está próxima a vencer. Renueva antes del 01 de octubre para no perder tu racha de asistencia.</p>
+        </div>
+
+        <!-- Historial de Pagos -->
+        <h2>Historial de Pagos</h2>
+        <table class="tabla-datos">
+            <tr>
+                <th>Fecha</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+                <th>Método</th>
+                <th>Ticket</th>
+            </tr>
+            <tr>
+                <td>01/07/2026</td>
+                <td>Plan Trimestral</td>
+                <td><strong>$1,200.00</strong></td>
+                <td>Transferencia</td>
+                <td><a href="#ticket-detalle">Ver ticket</a></td>
+            </tr>
+            <tr>
+                <td>01/04/2026</td>
+                <td>Plan Trimestral</td>
+                <td><strong>$1,200.00</strong></td>
+                <td>Efectivo</td>
+                <td><a href="#ticket-detalle">Ver ticket</a></td>
+            </tr>
+            <tr>
+                <td>15/03/2026</td>
+                <td>Guantes de box</td>
+                <td><strong>$350.00</strong></td>
+                <td>Tarjeta</td>
+                <td><a href="#ticket-detalle">Ver ticket</a></td>
+            </tr>
+            <tr>
+                <td>01/01/2026</td>
+                <td>Plan Trimestral</td>
+                <td><strong>$1,200.00</strong></td>
+                <td>Transferencia</td>
+                <td><a href="#ticket-detalle">Ver ticket</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Sección de Registro de Pago -->
+    <div class="seccion seccion-media">
+        <div class="contenedor texto-centro">
+            <h2>Registrar Pago</h2>
+            <p class="texto-gris">Sube los datos de tu transferencia bancaria o pago en ventanilla</p>
+            <hr class="hr-acento">
+
+            <form class="formulario" action="#" method="post">
+                <label for="tipo-plan">Tipo de Plan</label><br>
+                <select id="tipo-plan" name="tipo_plan">
+                    <option value="mensual">Plan Mensual — $500.00 MXN</option>
+                    <option value="trimestral" selected>Plan Trimestral — $1,200.00 MXN</option>
+                    <option value="semestral">Plan Semestral — $2,100.00 MXN</option>
+                    <option value="anual">Plan Anual — $3,600.00 MXN</option>
+                </select><br>
+
+                <label for="metodo-pago">Método de Pago</label><br>
+                <select id="metodo-pago" name="metodo_pago">
+                    <option value="transferencia">Transferencia bancaria SPEI</option>
+                    <option value="efectivo">Efectivo en recepción</option>
+                    <option value="tarjeta">Tarjeta de crédito / débito</option>
+                </select><br>
+
+                <label for="referencia">Número de Referencia</label><br>
+                <input type="text" id="referencia" name="referencia" placeholder="Ej. REF-98347102"><br>
+
+                <label for="comprobante">Comprobante de Pago</label><br>
+                <input type="file" id="comprobante" name="comprobante"><br>
+
+                <label for="notas">Notas Adicionales</label><br>
+                <textarea id="notas" name="notas" placeholder="Detalles u observaciones sobre la transferencia realizada..."></textarea><br>
+
+                <button type="submit">REGISTRAR PAGO</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sección Mock Ticket -->
+    <div class="seccion contenedor">
+        <div class="ticket" id="ticket-detalle">
+            <h2>🎫 Ticket de Pago</h2>
+            <hr>
+            <p><strong>Rudo's Gym</strong></p>
+            <p>Ticket #RG-2026-0847</p>
+            <hr>
+            <p><strong>Cliente:</strong> Carlos Mendoza</p>
+            <p><strong>Concepto:</strong> Plan Trimestral</p>
+            <p><strong>Monto:</strong><em> $1,200.00 MXN</em></p>
+            <p><strong>Método:</strong> Transferencia bancaria</p>
+            <p><strong>Fecha:</strong> 01/07/2026</p>
+            <hr>
+            <p class="texto-pequeno texto-gris">Vigencia: 01/07/2026 - 01/10/2026</p>
+            <p class="texto-pequeno texto-verde">✓ Pago verificado</p>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <div class="footer">
+        <p><strong>RUDO'S</strong> <em>GYM</em> — Todos los derechos reservados © 2026</p>
+        <p>
+            <a href="index.html">Inicio</a> |
+            <a href="perfil.html">Perfil</a> |
+            <a href="suscripcion.html">Suscripción</a> |
+            <a href="seguimiento.html">Seguimiento</a> |
+            <a href="logros.html">Logros</a> |
+            <a href="tienda.html">Tienda</a> |
+            <a href="chat.html">Chat</a>
+        </p>
+    </div>
+
+</body>
+</html>

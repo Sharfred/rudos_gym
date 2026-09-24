@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rudo's Gym - Seguimiento Físico</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navegación Principal -->
+    <div class="nav-fondo">
+        <table class="nav-tabla">
+            <tr>
+                <td class="logo-celda"><a href="index.html"><strong>RUDO'S</strong> <em>GYM</em></a></td>
+                <td><a href="index.html">Inicio</a></td>
+                <td><a href="perfil.html">Perfil</a></td>
+                <td><a href="suscripcion.html">Suscripción</a></td>
+                <td class="activo"><a href="seguimiento.html">Seguimiento</a></td>
+                <td><a href="logros.html">Logros</a></td>
+                <td><a href="tienda.html">Tienda</a></td>
+                <td><a href="chat.html">Chat</a></td>
+                <td><a href="login.html">Ingresar</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Encabezado de Seguimiento -->
+    <div class="seccion contenedor">
+        <h1>Seguimiento Físico</h1>
+        <p>Registra tus medidas, entrenamientos y observa tu progreso continuo</p>
+        <hr>
+    </div>
+
+    <!-- Sección Calculadora de IMC -->
+    <div class="seccion-media seccion">
+        <div class="contenedor">
+            <table class="dos-columnas">
+                <tr>
+                    <td>
+                        <h2>Calculadora de IMC</h2>
+                        <form class="formulario" action="#" method="post">
+                            <label for="imc-peso">Peso Corporal (kg)</label><br>
+                            <input type="number" id="imc-peso" name="imc_peso" value="78.5" step="0.1"><br>
+
+                            <label for="imc-altura">Altura (cm)</label><br>
+                            <input type="number" id="imc-altura" name="imc_altura" value="180"><br>
+
+                            <label for="imc-edad">Edad (años)</label><br>
+                            <input type="number" id="imc-edad" name="imc_edad" value="28"><br>
+
+                            <button type="submit">CALCULAR IMC</button>
+                        </form>
+                    </td>
+                    <td>
+                        <div class="imc-resultado">
+                            <p class="imc-numero">24.2</p>
+                            <p class="imc-categoria">Peso Normal</p>
+                            <hr>
+                            <p>Tu IMC indica que estás en un rango saludable. <strong>¡Sigue así!</strong></p>
+                            <p class="texto-pequeno texto-gris">IMC = peso(kg) / altura(m)²</p>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Formulario de Registro de Medidas Corporales -->
+    <div class="seccion contenedor">
+        <h2>Registrar Medidas Corporales</h2>
+        <p>Fecha de registro: <strong>24 de septiembre, 2026</strong></p>
+        <hr class="hr-acento">
+
+        <form class="formulario formulario-ancho" action="#" method="post">
+            <table class="dos-columnas">
+                <tr>
+                    <td><label for="med-peso">Peso (kg)</label><br><input type="number" id="med-peso" name="peso" value="78.5" step="0.1"></td>
+                    <td><label for="med-pecho">Pecho (cm)</label><br><input type="number" id="med-pecho" name="pecho" value="103.0" step="0.5"></td>
+                </tr>
+                <tr>
+                    <td><label for="med-cintura">Cintura (cm)</label><br><input type="number" id="med-cintura" name="cintura" value="82.0" step="0.5"></td>
+                    <td><label for="med-cadera">Cadera (cm)</label><br><input type="number" id="med-cadera" name="cadera" value="98.0" step="0.5"></td>
+                </tr>
+                <tr>
+                    <td><label for="med-bicep-izq">Bícep Izquierdo (cm)</label><br><input type="number" id="med-bicep-izq" name="bicep_izq" value="37.5" step="0.5"></td>
+                    <td><label for="med-bicep-der">Bícep Derecho (cm)</label><br><input type="number" id="med-bicep-der" name="bicep_der" value="38.0" step="0.5"></td>
+                </tr>
+                <tr>
+                    <td><label for="med-muslo-izq">Muslo Izquierdo (cm)</label><br><input type="number" id="med-muslo-izq" name="muslo_izq" value="59.0" step="0.5"></td>
+                    <td><label for="med-muslo-der">Muslo Derecho (cm)</label><br><input type="number" id="med-muslo-der" name="muslo_der" value="59.5" step="0.5"></td>
+                </tr>
+            </table>
+
+            <label for="observaciones">Observaciones y Sensaciones</label><br>
+            <textarea id="observaciones" name="observaciones" placeholder="Anotaciones sobre recuperación, descanso, nutrición o nivel de fatiga..."></textarea><br>
+
+            <button type="submit">GUARDAR MEDIDAS</button>
+        </form>
+    </div>
+
+    <!-- Historial de Medidas Corporales -->
+    <div class="seccion seccion-oscura">
+        <div class="contenedor">
+            <h2>Historial de Medidas</h2>
+            <p class="texto-gris">Evolución antropométrica de los últimos meses</p>
+            <table class="tabla-datos">
+                <tr>
+                    <th>Fecha</th><th>Peso</th><th>Pecho</th><th>Cintura</th><th>Cadera</th><th>Bícep</th><th>IMC</th>
+                </tr>
+                <tr>
+                    <td>24/09/2026</td><td>78.5 kg</td><td>103.0 cm</td><td>82.0 cm</td><td>98.0 cm</td><td>38.0 cm</td><td><strong>24.2</strong></td>
+                </tr>
+                <tr>
+                    <td>24/08/2026</td><td>79.8 kg</td><td>102.0 cm</td><td>84.0 cm</td><td>99.0 cm</td><td>37.5 cm</td><td><strong>24.6</strong></td>
+                </tr>
+                <tr>
+                    <td>24/07/2026</td><td>81.2 kg</td><td>100.5 cm</td><td>86.0 cm</td><td>100.0 cm</td><td>37.0 cm</td><td><strong>25.1</strong></td>
+                </tr>
+                <tr>
+                    <td>24/06/2026</td><td>83.0 kg</td><td>98.0 cm</td><td>88.0 cm</td><td>102.0 cm</td><td>36.5 cm</td><td><strong>25.6</strong></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Rutina Actual y Registro Diario -->
+    <div class="seccion contenedor">
+        <h2>Mi Rutina Actual — <em>Hipertrofia Fase 2</em></h2>
+        <p>Asignada por: <strong>Coach Roberto</strong> · Dificultad: <em>Intermedia</em></p>
+
+        <table class="tabla-datos">
+            <tr>
+                <th>Ejercicio</th><th>Series</th><th>Repeticiones</th><th>Peso (kg)</th><th>Descanso</th>
+            </tr>
+            <tr><td>Press banca plano con barra</td><td>4</td><td>12</td><td>80</td><td>90s</td></tr>
+            <tr><td>Sentadilla trasera profunda</td><td>4</td><td>10</td><td>100</td><td>120s</td></tr>
+            <tr><td>Peso muerto rumano con mancuernas</td><td>4</td><td>10</td><td>90</td><td>90s</td></tr>
+            <tr><td>Press militar con mancuernas sentado</td><td>3</td><td>12</td><td>24</td><td>60s</td></tr>
+            <tr><td>Remo con barra inclinada agarre prono</td><td>4</td><td>12</td><td>70</td><td>90s</td></tr>
+            <tr><td>Fondos en barras paralelas</td><td>3</td><td>12</td><td>15</td><td>60s</td></tr>
+        </table>
+
+        <!-- Instrucciones y Recomendaciones -->
+        <div class="panel-info">
+            <h2>Recomendaciones del Coach Roberto</h2>
+            <ol>
+                <li>Completar 10 minutos de movilidad articular dinámica antes de las series pesadas.</li>
+                <li>Mantener una cadencia controlada: 2 segundos en fase excéntrica y 1 en concéntrica.</li>
+                <li>Hidratarse con al menos 1 litro de agua con electrolitos a lo largo del entrenamiento.</li>
+            </ol>
+        </div>
+
+        <!-- Registro de Entrenamiento de Hoy -->
+        <h2>Registro de Entrenamiento de Hoy</h2>
+        <form class="formulario formulario-ancho" action="#" method="post">
+            <label for="ejercicio">Ejercicio</label><br>
+            <select id="ejercicio" name="ejercicio">
+                <option value="press_banca">Press banca plano con barra</option>
+                <option value="sentadilla">Sentadilla trasera profunda</option>
+                <option value="peso_muerto">Peso muerto rumano con mancuernas</option>
+                <option value="press_militar">Press militar con mancuernas sentado</option>
+                <option value="remo">Remo con barra inclinada agarre prono</option>
+                <option value="fondos">Fondos en barras paralelas</option>
+            </select><br>
+
+            <label for="series-comp">Series Completadas</label><br>
+            <input type="number" id="series-comp" name="series_completadas" value="4"><br>
+
+            <label for="reps-comp">Repeticiones Promedio</label><br>
+            <input type="number" id="reps-comp" name="repeticiones" value="12"><br>
+
+            <label for="peso-usado">Peso Usado (kg)</label><br>
+            <input type="number" id="peso-usado" name="peso_usado" value="80" step="0.5"><br>
+
+            <label for="notas-entreno">Notas de la Sesión</label><br>
+            <textarea id="notas-entreno" name="notas_entreno" placeholder="Sensaciones en las series efectivas, RPE alcanzado, peso añadido..."></textarea><br>
+
+            <button type="submit">REGISTRAR</button>
+        </form>
+    </div>
+
+    <!-- Pie de Página -->
+    <div class="footer">
+        <p><strong>RUDO'S</strong> <em>GYM</em> — Todos los derechos reservados © 2026</p>
+        <p>
+            <a href="index.html">Inicio</a> |
+            <a href="perfil.html">Perfil</a> |
+            <a href="suscripcion.html">Suscripción</a> |
+            <a href="seguimiento.html">Seguimiento</a> |
+            <a href="logros.html">Logros</a> |
+            <a href="tienda.html">Tienda</a> |
+            <a href="chat.html">Chat</a>
+        </p>
+    </div>
+
+</body>
+</html>

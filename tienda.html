@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rudo's Gym - Tienda</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="nav-fondo">
+        <table class="nav-tabla">
+            <tr>
+                <td class="logo-celda"><a href="index.html"><strong>RUDO'S</strong> <em>GYM</em></a></td>
+                <td><a href="index.html">Inicio</a></td><td><a href="perfil.html">Perfil</a></td>
+                <td><a href="suscripcion.html">Suscripción</a></td><td><a href="seguimiento.html">Seguimiento</a></td>
+                <td><a href="logros.html">Logros</a></td><td class="activo"><a href="tienda.html">Tienda</a></td>
+                <td><a href="chat.html">Chat</a></td><td><a href="login.html">Ingresar</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="seccion contenedor">
+        <h1>Tienda Rudo's Gym</h1>
+        <p>Equípate con lo mejor. Artículos exclusivos para miembros.</p>
+        <hr>
+
+        <table class="productos-tabla">
+            <tr>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Guantes" alt="Guantes de Box Rudo's">
+                    <h2>Guantes de Box</h2><p>Guantes profesionales de piel</p>
+                    <p class="producto-precio">$350.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Camiseta" alt="Camiseta Oficial Rudo's">
+                    <h2>Camiseta Rudo's</h2><p>Algodón premium, logo bordado</p>
+                    <p class="producto-precio">$280.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Shaker" alt="Shaker Mezclador Rudo's">
+                    <h2>Shaker Rudo's</h2><p>750ml, libre de BPA</p>
+                    <p class="producto-precio">$150.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Toalla" alt="Toalla Deportiva Gym">
+                    <h2>Toalla Gym</h2><p>Microfibra absorbente</p>
+                    <p class="producto-precio">$120.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Mu%C3%B1equeras" alt="Muñequeras Elásticas">
+                    <h2>Muñequeras Elásticas</h2><p>Soporte para levantamiento</p>
+                    <p class="producto-precio">$95.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Cinturon" alt="Cinturón Lumbar Powerlifting">
+                    <h2>Cinturón Lumbar</h2><p>Cuero genuino para cargas pesadas</p>
+                    <p class="producto-precio">$450.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Magnesio" alt="Chalk Magnesio en Bloque">
+                    <h2>Chalk / Magnesio</h2><p>Bloque de agarre antideslizante</p>
+                    <p class="producto-precio">$80.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+                <td>
+                    <img src="https://placehold.co/200x200/2d2d2d/c5282f?text=Mochila" alt="Mochila Deportiva Gym">
+                    <h2>Mochila Gym</h2><p>Compartimento para calzado y ropa</p>
+                    <p class="producto-precio">$520.00</p>
+                    <button class="boton-pequeno" type="button">AGREGAR</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="seccion seccion-oscura">
+        <div class="contenedor">
+            <h2>🛒 Tu Carrito</h2>
+            <table class="tabla-datos">
+                <tr><th>Producto</th><th>Cantidad</th><th>Precio Unitario</th><th>Subtotal</th></tr>
+                <tr><td>Guantes de Box</td><td>1</td><td>$350.00</td><td>$350.00</td></tr>
+                <tr><td>Shaker Rudo's</td><td>2</td><td>$150.00</td><td>$300.00</td></tr>
+                <tr><td>Camiseta Rudo's</td><td>1</td><td>$280.00</td><td>$280.00</td></tr>
+            </table>
+
+            <div class="carrito-resumen">
+                <p><strong>Subtotal:</strong> $930.00</p>
+                <p class="carrito-total">Total: $930.00 MXN</p>
+                <br>
+                <button type="button">PROCEDER AL PAGO</button>
+                <br><br>
+                <button class="boton-secundario" type="button">SEGUIR COMPRANDO</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="seccion contenedor">
+        <h2>Información de Envío</h2>
+        <form class="formulario formulario-ancho">
+            <label for="nombre-envio">Nombre completo:</label><br>
+            <input type="text" id="nombre-envio" name="nombre-envio" placeholder="Ingresa tu nombre y apellidos" required>
+            <label for="direccion-envio">Dirección de entrega:</label><br>
+            <input type="text" id="direccion-envio" name="direccion-envio" placeholder="Calle, número, colonia y código postal" required>
+            <label for="telefono-envio">Teléfono:</label><br>
+            <input type="tel" id="telefono-envio" name="telefono-envio" placeholder="10 dígitos numéricos" required>
+            <label for="metodo-envio">Método de envío:</label><br>
+            <select id="metodo-envio" name="metodo-envio">
+                <option value="gratis">Recoger en gimnasio - Gratis</option>
+                <option value="local">Envío local - $50</option>
+                <option value="nacional">Envío nacional - $120</option>
+            </select>
+            <label for="notas-pedido">Notas del pedido:</label><br>
+            <textarea id="notas-pedido" name="notas-pedido" placeholder="Indicaciones para la entrega o especificación de tallas..."></textarea>
+            <button class="boton-dorado" type="submit">CONFIRMAR PEDIDO</button>
+        </form>
+
+        <div class="panel-info margen-arriba">
+            <h2>Beneficios Exclusivos de Tienda</h2>
+            <ul>
+                <li><strong>Descuento para socios:</strong> Miembros con membresía semestral o anual reciben <em>10% de descuento adicional</em>.</li>
+                <li><strong>Retiro inmediato:</strong> Pagos confirmados pueden recogerse el mismo día en mostrador de recepción.</li>
+                <li><strong>Garantía de durabilidad:</strong> Todos los accesorios cuentan con cambio directo por defecto de fábrica en 30 días.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="seccion seccion-media">
+        <div class="contenedor">
+            <h2>Mis Pedidos</h2>
+            <table class="tabla-datos">
+                <tr><th># Orden</th><th>Fecha</th><th>Productos</th><th>Total</th><th>Estado</th></tr>
+                <tr><td>#RG-0125</td><td>15/09/2026</td><td>Guantes, Camiseta</td><td>$630.00</td><td><strong class="badge badge-completado">ENTREGADO</strong></td></tr>
+                <tr><td>#RG-0089</td><td>01/08/2026</td><td>Shaker x2</td><td>$300.00</td><td><strong class="badge badge-completado">ENTREGADO</strong></td></tr>
+                <tr><td>#RG-0142</td><td>24/09/2026</td><td>Guantes, Shaker x2, Camiseta</td><td>$930.00</td><td><strong class="badge badge-pendiente">EN PROCESO</strong></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>RUDO'S</strong> <em>GYM</em> — Todos los derechos reservados © 2026</p>
+        <p>
+            <a href="index.html">Inicio</a> | <a href="perfil.html">Perfil</a> | <a href="suscripcion.html">Suscripción</a> |
+            <a href="seguimiento.html">Seguimiento</a> | <a href="logros.html">Logros</a> | <a href="tienda.html">Tienda</a> | <a href="chat.html">Chat</a>
+        </p>
+    </div>
+</body>
+</html>

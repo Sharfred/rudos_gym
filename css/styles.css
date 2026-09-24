@@ -1,0 +1,1140 @@
+/* ===============================================
+   RUDO'S GYM - Hoja de Estilos Principal
+   Archivo CSS externo vinculado al documento HTML
+   
+   Propiedades CSS demostradas:
+   - background (color, image, repeat, position, size, attachment)
+   - margin (top, right, bottom, left)
+   - padding (top, right, bottom, left)
+   - width, height, min-width, max-width, min-height, max-height
+   - border, border-radius, outline, box-sizing
+   - color, text-align, text-transform, text-indent
+   - letter-spacing, line-height, text-shadow
+   - font-family, font-size, font-weight
+   
+   Selectores: elemento, clase, id, descendiente, :hover, :focus
+   Unidades: px, %, em, rem, vh
+   =============================================== */
+
+
+/* ===== RESET GENERAL ===== */
+* {
+    margin: 0;                    /* margin */
+    padding: 0;                   /* padding */
+    box-sizing: border-box;       /* box-sizing */
+}
+
+body {
+    background-color: #0d0d0d;    /* background-color */
+    color: #e0e0e0;               /* color */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  /* font-family */
+    font-size: 16px;              /* font-size (px) */
+    line-height: 1.6;             /* line-height */
+    min-height: 100vh;            /* min-height (vh) */
+}
+
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor {
+    max-width: 1100px;            /* max-width (px) */
+    margin-left: auto;            /* margin-left */
+    margin-right: auto;           /* margin-right */
+    padding-left: 25px;           /* padding-left */
+    padding-right: 25px;          /* padding-right */
+}
+
+
+/* ===============================================
+   NAVEGACIÓN (construida con <table>)
+   =============================================== */
+.nav-fondo {
+    background-color: #111111;
+    border-bottom: 3px solid #c5282f;   /* border */
+}
+
+.nav-tabla {
+    width: 100%;                  /* width (%) */
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-tabla td {
+    padding: 16px 10px;
+    text-align: center;           /* text-align */
+}
+
+.nav-tabla .logo-celda {
+    text-align: left;
+    padding-left: 25px;
+    width: 200px;                 /* width (px) */
+}
+
+.nav-tabla .logo-celda a {
+    font-size: 1.3em;             /* font-size (em) */
+    font-weight: bold;            /* font-weight */
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 2px;          /* letter-spacing */
+    text-transform: uppercase;    /* text-transform */
+}
+
+.nav-tabla .logo-celda .rojo {
+    color: #c5282f;
+}
+
+.nav-tabla td a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 0.78em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 8px;
+}
+
+/* Estado :hover en enlaces de navegación */
+.nav-tabla td a:hover {
+    color: #c5282f;
+}
+
+.nav-tabla td.activo a {
+    color: #c5282f;
+}
+
+
+/* ===============================================
+   HERO - Sección principal de bienvenida
+   Demuestra: background-image, background-size,
+   background-position, background-repeat,
+   background-attachment, text-shadow
+   =============================================== */
+.hero {
+    background-color: #0a0a0a;
+    /* background-image con patrón SVG en línea */
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5282f' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 60px;          /* background-size */
+    background-position: center center;  /* background-position */
+    background-repeat: repeat;           /* background-repeat */
+    background-attachment: fixed;        /* background-attachment */
+    text-align: center;
+    padding-top: 130px;           /* padding-top */
+    padding-bottom: 130px;        /* padding-bottom */
+    min-height: 550px;            /* min-height */
+    border-bottom: 4px solid #c5282f;
+}
+
+.hero h1 {
+    font-size: 4em;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 12px;
+    /* text-shadow con múltiples sombras */
+    text-shadow: 4px 4px 20px #000000, 0 0 60px #c5282f33;
+    margin-bottom: 25px;          /* margin-bottom */
+}
+
+.hero h1 .rojo {
+    color: #c5282f;
+}
+
+.hero p {
+    font-size: 1.25em;
+    color: #bbbbbb;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 40px;
+    line-height: 1.9;
+    letter-spacing: 1px;
+}
+
+
+/* ===============================================
+   TIPOGRAFÍA - Encabezados, párrafos, énfasis
+   =============================================== */
+h1 {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #c5282f;
+    margin-bottom: 15px;
+    margin-top: 25px;             /* margin-top */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+p {
+    margin-bottom: 12px;
+    line-height: 1.8;
+    color: #bbbbbb;
+}
+
+strong {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+em {
+    color: #d4a437;
+}
+
+
+/* ===============================================
+   ENLACES - Con estado :hover
+   =============================================== */
+a {
+    color: #c5282f;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #d4a437;
+}
+
+
+/* ===============================================
+   BOTONES - Con estado :hover
+   =============================================== */
+button {
+    background-color: #c5282f;
+    color: #ffffff;
+    border: 2px solid #c5282f;
+    border-radius: 6px;           /* border-radius */
+    padding: 14px 40px;
+    font-size: 0.95em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    min-width: 180px;             /* min-width */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estado :hover en botones */
+button:hover {
+    background-color: #a01f25;
+    border-color: #a01f25;
+}
+
+.boton-secundario {
+    background-color: transparent;
+    color: #c5282f;
+    border: 2px solid #c5282f;
+}
+
+.boton-secundario:hover {
+    background-color: #c5282f;
+    color: #ffffff;
+}
+
+.boton-dorado {
+    background-color: #d4a437;
+    border-color: #d4a437;
+    color: #111111;
+}
+
+.boton-dorado:hover {
+    background-color: #b8922e;
+    border-color: #b8922e;
+}
+
+.boton-pequeno {
+    padding: 8px 20px;
+    font-size: 0.8em;
+    min-width: 100px;
+}
+
+
+/* ===============================================
+   LÍNEA HORIZONTAL <hr>
+   =============================================== */
+hr {
+    border: none;
+    border-top: 1px solid #2d2d2d;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.hr-acento {
+    border-top: 3px solid #c5282f;
+    max-width: 80px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ===============================================
+   SECCIONES Y LAYOUT
+   =============================================== */
+.seccion {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.seccion-oscura {
+    background-color: #0a0a0a;
+}
+
+.seccion-media {
+    background-color: #111111;
+}
+
+.texto-centro {
+    text-align: center;
+}
+
+.texto-derecha {
+    text-align: right;
+}
+
+.texto-izquierda {
+    text-align: left;
+}
+
+
+/* ===============================================
+   TARJETAS - Layout con <table>
+   Usa borde grueso del color del fondo para simular gaps
+   =============================================== */
+.tarjetas-tabla {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.tarjetas-tabla td {
+    background-color: #1a1a1a;
+    border: 8px solid #0d0d0d;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.tarjetas-tabla td h2 {
+    margin-top: 10px;
+    font-size: 1.2em;
+}
+
+.tarjetas-tabla td p {
+    text-align: center;
+}
+
+.tarjetas-tabla .icono-tarjeta {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #c5282f55;
+}
+
+
+/* ===============================================
+   TABLA DE PRECIOS
+   =============================================== */
+.precios-tabla {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.precios-tabla td {
+    background-color: #1a1a1a;
+    border: 8px solid #0d0d0d;
+    border-radius: 10px;
+    padding: 35px 25px;
+    text-align: center;
+    width: 33%;
+}
+
+.precios-tabla .plan-destacado {
+    background-color: #1f1012;
+    border-color: #c5282f;
+}
+
+.precios-tabla .precio {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #c5282f;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.precios-tabla .periodo {
+    font-size: 0.85em;
+    color: #888888;
+    margin-bottom: 20px;
+}
+
+
+/* ===============================================
+   TABLAS DE DATOS
+   Para historial de pagos, medidas, etc.
+   =============================================== */
+.tabla-datos {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #2d2d2d;
+    border-radius: 8px;
+}
+
+.tabla-datos th {
+    background-color: #1a1a1a;
+    color: #c5282f;
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #c5282f;
+}
+
+.tabla-datos td {
+    padding: 12px 18px;
+    border-bottom: 1px solid #1a1a1a;
+    color: #cccccc;
+}
+
+.tabla-datos tr:hover td {
+    background-color: #1a1a1a;
+}
+
+
+/* ===============================================
+   FORMULARIOS
+   Usa <form>, <label>, <input>, <textarea>,
+   <select>, <button>
+   =============================================== */
+.formulario {
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #1a1a1a;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+}
+
+.formulario-ancho {
+    max-width: 700px;
+}
+
+label {
+    color: #cccccc;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 6px;
+    margin-bottom: 20px;
+    background-color: #252525;
+    color: #f1f1f1;
+    border: 1px solid #3d3d3d;
+    border-radius: 6px;
+    font-size: 1em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    outline: none;                /* outline */
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+/* Estado :focus en inputs - demuestra outline */
+input:focus, textarea:focus, select:focus {
+    border-color: #c5282f;
+    outline: 2px solid #c5282f44;
+}
+
+textarea {
+    min-height: 120px;            /* min-height */
+    max-height: 300px;            /* max-height */
+}
+
+select {
+    height: 45px;                 /* height */
+}
+
+.formulario button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+/* ===============================================
+   PERFIL DE USUARIO
+   =============================================== */
+.perfil-cabecera {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #111111;
+    border-bottom: 3px solid #c5282f;
+}
+
+.perfil-cabecera img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #c5282f;
+    margin-bottom: 20px;
+}
+
+.perfil-cabecera h1 {
+    margin-bottom: 5px;
+}
+
+.perfil-cabecera p {
+    color: #999999;
+}
+
+
+/* ===============================================
+   ESTADÍSTICAS - Layout con tabla
+   =============================================== */
+.stats-tabla {
+    width: 100%;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+}
+
+.stats-tabla td {
+    text-align: center;
+    padding: 20px 15px;
+}
+
+.stat-numero {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #c5282f;
+    text-shadow: 0 0 10px #c5282f33;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.75em;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+
+/* ===============================================
+   LISTAS <ul> y <ol>
+   =============================================== */
+ul, ol {
+    margin-left: 25px;
+    margin-bottom: 20px;
+    color: #cccccc;
+    line-height: 2.2;
+}
+
+
+/* ===============================================
+   LOGROS / ACHIEVEMENTS
+   =============================================== */
+.logro-tabla {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.logro-tabla td {
+    background-color: #1a1a1a;
+    border: 6px solid #0d0d0d;
+    border-radius: 10px;
+    padding: 25px 15px;
+    text-align: center;
+    width: 25%;
+}
+
+.logro-tabla td img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    border: 3px solid #d4a437;
+}
+
+.logro-tabla td h2 {
+    font-size: 0.95em;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.logro-tabla td p {
+    font-size: 0.82em;
+    color: #999999;
+}
+
+/* Logro bloqueado - sin colores dorados */
+.logro-bloqueado {
+    border-color: #1a1a1a;
+}
+
+.logro-bloqueado img {
+    border-color: #3d3d3d;
+}
+
+.logro-bloqueado h2 {
+    color: #555555;
+}
+
+.logro-bloqueado p {
+    color: #444444;
+}
+
+
+/* ===============================================
+   RACHA DE ASISTENCIA
+   =============================================== */
+.racha-contenedor {
+    text-align: center;
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+}
+
+.racha-numero {
+    font-size: 4em;
+    font-weight: bold;
+    color: #d4a437;
+    text-shadow: 0 0 20px #d4a43744;
+    line-height: 1;
+}
+
+.semana-tabla {
+    width: 100%;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15px;
+}
+
+.semana-tabla td {
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #555555;
+}
+
+.dia-activo {
+    color: #2ecc71;
+    text-shadow: 0 0 8px #2ecc7144;
+}
+
+.dia-hoy {
+    color: #c5282f;
+    text-shadow: 0 0 8px #c5282f44;
+}
+
+
+/* ===============================================
+   METAS Y BARRAS DE PROGRESO
+   (construidas con CSS puro - width %)
+   =============================================== */
+.meta-item {
+    background-color: #1a1a1a;
+    padding: 20px 25px;
+    border-radius: 10px;
+    border: 1px solid #2d2d2d;
+    margin-bottom: 15px;
+}
+
+.meta-barra-fondo {
+    width: 100%;
+    height: 18px;
+    background-color: #252525;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.meta-barra-progreso {
+    height: 18px;
+    background-color: #c5282f;
+    border-radius: 10px;
+    min-width: 20px;
+}
+
+.meta-barra-20 { width: 20%; }
+.meta-barra-30 { width: 30%; }
+.meta-barra-50 { width: 50%; }
+.meta-barra-65 { width: 65%; }
+.meta-barra-75 { width: 75%; }
+.meta-barra-90 { width: 90%; }
+.meta-barra-100 { width: 100%; background-color: #2ecc71; }
+
+
+/* ===============================================
+   SUSCRIPCIÓN
+   =============================================== */
+.estado-suscripcion {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+    border-left: 5px solid #2ecc71;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.estado-vencida {
+    border-left-color: #e74c3c;
+}
+
+.estado-por-vencer {
+    border-left-color: #f39c12;
+}
+
+
+/* ===============================================
+   TICKET DE PAGO
+   =============================================== */
+.ticket {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid #d4a437;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.ticket h2 {
+    color: #d4a437;
+    font-size: 1.2em;
+}
+
+.ticket hr {
+    border-top-color: #d4a437;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.ticket p {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+
+/* ===============================================
+   TIENDA / PRODUCTOS
+   =============================================== */
+.productos-tabla {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.productos-tabla td {
+    background-color: #1a1a1a;
+    border: 8px solid #0d0d0d;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    width: 25%;
+}
+
+.productos-tabla td img {
+    width: 100%;
+    max-width: 200px;
+    height: 180px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #2d2d2d;
+}
+
+.productos-tabla td h2 {
+    font-size: 1em;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.producto-precio {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #d4a437;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+/* Resumen del carrito */
+.carrito-resumen {
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 30px;
+}
+
+.carrito-total {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #d4a437;
+    text-align: right;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #2d2d2d;
+}
+
+
+/* ===============================================
+   CHAT COACH-CLIENTE
+   =============================================== */
+.chat-contenedor {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #111111;
+    border: 1px solid #2d2d2d;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.chat-cabecera {
+    background-color: #1a1a1a;
+    padding: 18px 25px;
+    border-bottom: 1px solid #2d2d2d;
+    border-radius: 12px 12px 0 0;
+}
+
+.chat-cabecera h2 {
+    font-size: 1.1em;
+    color: #ffffff;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.chat-mensajes {
+    padding: 25px;
+    min-height: 400px;
+    max-height: 500px;
+    background-color: #0d0d0d;
+}
+
+.mensaje-coach {
+    background-color: #1a1a1a;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+    max-width: 75%;
+    margin-bottom: 15px;
+}
+
+.mensaje-cliente {
+    background-color: #1e1215;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #3d1520;
+    max-width: 75%;
+    margin-bottom: 15px;
+    margin-left: auto;
+}
+
+.mensaje-nombre {
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #c5282f;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mensaje-hora {
+    font-size: 0.72em;
+    color: #666666;
+    text-align: right;
+    margin-top: 6px;
+}
+
+.chat-input {
+    padding: 20px 25px;
+    background-color: #1a1a1a;
+    border-top: 1px solid #2d2d2d;
+    border-radius: 0 0 12px 12px;
+}
+
+.chat-input-tabla {
+    width: 100%;
+}
+
+.chat-input-tabla td {
+    padding: 0;
+}
+
+.chat-input-tabla .input-celda {
+    width: 82%;
+    padding-right: 10px;
+}
+
+.chat-input-tabla .boton-celda {
+    width: 18%;
+}
+
+.chat-input-tabla input {
+    margin-bottom: 0;
+}
+
+.chat-input-tabla button {
+    width: 100%;
+    min-width: auto;
+    padding: 12px 15px;
+}
+
+/* Lista de conversaciones */
+.conversacion-item {
+    background-color: #1a1a1a;
+    padding: 15px 20px;
+    border: 1px solid #2d2d2d;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.conversacion-item h2 {
+    font-size: 1em;
+    color: #ffffff;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+
+.conversacion-item p {
+    font-size: 0.85em;
+    color: #888888;
+    margin-bottom: 0;
+}
+
+
+/* ===============================================
+   IMC - Índice de Masa Corporal
+   =============================================== */
+.imc-resultado {
+    text-align: center;
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+    margin-top: 20px;
+}
+
+.imc-numero {
+    font-size: 3.5em;
+    font-weight: bold;
+    color: #c5282f;
+    line-height: 1.1;
+    text-shadow: 0 0 15px #c5282f33;
+}
+
+.imc-categoria {
+    font-size: 1.1em;
+    color: #d4a437;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+
+/* ===============================================
+   MOTIVACIÓN / CITAS
+   Demuestra: text-indent
+   =============================================== */
+.motivacion {
+    background-color: #1f1012;
+    border: 1px solid #c5282f;
+    border-radius: 10px;
+    padding: 30px 35px;
+    text-align: center;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.motivacion p {
+    font-size: 1.15em;
+    color: #e0e0e0;
+    line-height: 1.9;
+    text-indent: 30px;            /* text-indent */
+    text-align: left;
+}
+
+.motivacion .autor {
+    text-indent: 0;
+    text-align: right;
+    color: #888888;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+
+
+/* ===============================================
+   FOOTER
+   =============================================== */
+.footer {
+    background-color: #0a0a0a;
+    border-top: 1px solid #1a1a1a;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.footer p {
+    font-size: 0.85em;
+    color: #666666;
+}
+
+.footer a {
+    color: #888888;
+    text-decoration: none;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.footer a:hover {
+    color: #c5282f;
+}
+
+
+/* ===============================================
+   BADGES DE ESTADO
+   =============================================== */
+.badge {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge-activo {
+    background-color: #1a3a1a;
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.badge-vencido {
+    background-color: #3a1a1a;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+.badge-pendiente {
+    background-color: #3a3019;
+    color: #f39c12;
+    border: 1px solid #f39c12;
+}
+
+.badge-completado {
+    background-color: #193a1a;
+    color: #27ae60;
+    border: 1px solid #27ae60;
+}
+
+
+/* ===============================================
+   PÁGINA DE AUTENTICACIÓN
+   =============================================== */
+.auth-pagina {
+    min-height: 80vh;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    text-align: center;
+}
+
+.auth-pagina h1 {
+    margin-bottom: 5px;
+}
+
+.auth-pagina p {
+    margin-bottom: 30px;
+}
+
+
+/* ===============================================
+   PANEL INFORMATIVO
+   =============================================== */
+.panel-info {
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #2d2d2d;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.panel-info h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+
+/* ===============================================
+   LAYOUT DOS COLUMNAS (tabla)
+   =============================================== */
+.dos-columnas {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.dos-columnas td {
+    width: 50%;
+    padding: 15px;
+}
+
+.dos-columnas .col-principal {
+    width: 60%;
+}
+
+.dos-columnas .col-lateral {
+    width: 40%;
+}
+
+
+/* ===============================================
+   UTILIDADES
+   =============================================== */
+.margen-arriba { margin-top: 30px; }
+.margen-arriba-sm { margin-top: 15px; }
+.margen-abajo { margin-bottom: 30px; }
+.margen-abajo-sm { margin-bottom: 15px; }
+
+.texto-rojo { color: #c5282f; }
+.texto-dorado { color: #d4a437; }
+.texto-verde { color: #2ecc71; }
+.texto-blanco { color: #ffffff; }
+.texto-gris { color: #888888; }
+
+.texto-pequeno { font-size: 0.85em; }
+.texto-grande { font-size: 1.2em; }
+.texto-xl { font-size: 1.5em; }
+
+.fondo-oscuro { background-color: #111111; }
+.fondo-tarjeta { background-color: #1a1a1a; }
+
+.borde-rojo { border-color: #c5282f; }
+.borde-dorado { border-color: #d4a437; }
+
+.ancho-completo { width: 100%; }
+.sin-margen-arriba { margin-top: 0; }

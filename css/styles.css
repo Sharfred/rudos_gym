@@ -829,7 +829,6 @@ ul, ol {
 .chat-mensajes {
     padding: 25px;
     min-height: 400px;
-    max-height: 500px;
     background-color: #0d0d0d;
 }
 

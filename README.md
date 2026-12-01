@@ -1,217 +1,102 @@
-# 🏋️ Rudo's Gym — Aplicación Web para Clientes
+# 🏋️ Rudo's Gym — Aplicación Web Full-Stack (PHP + MySQL)
 
-## Objetivo General del Proyecto
-
-Desarrollar una aplicación web integral para los clientes del gimnasio **Rudo's Gym** que permita gestionar suscripciones, dar seguimiento al progreso físico, motivar a los usuarios mediante gamificación, ofrecer una tienda de artículos y facilitar la comunicación directa entre coaches y clientes.
-
-**Restricción técnica clave:** Cero uso de frameworks y librerías externas. El proyecto se desarrolla con **HTML, CSS y JavaScript puros**.
+Aplicación web integral desarrollada para el gimnasio **Rudo's Gym** sin frameworks ni librerías externas. Integra **HTML5 semántico**, **CSS3 responsivo (Flexbox y Grid)**, **JavaScript nativo**, **PHP 8.2+ con sesiones y consultas preparadas PDO** y **MySQL normalizado (21 tablas en 3FN)**.
 
 ---
 
-## Requerimientos Funcionales
+## Planteamiento del Problema y Objetivo
 
-### RF-01: Gestión de Suscripción
-- El sistema debe permitir registrar pagos detallados (monto, método, fecha).
-- El sistema debe generar tickets de pago visuales para cada transacción.
-- El sistema debe mostrar avisos automáticos cuando la suscripción esté próxima a caducar (7 días antes).
+### Problema que Resuelve
+En **Rudo's Gym**, el seguimiento de membresías, vencimientos de pagos, medidas corporales, rutinas de entrenamiento y comunicación entre coaches y clientes se llevaba de forma manual o dispersa en mensajes sueltos, provocando pérdida de historial físico, olvido de renovaciones y dificultad para supervisar el progreso de cada atleta.
 
-### RF-02: Seguimiento Físico del Usuario
-- El sistema debe permitir registrar medidas corporales (pecho, cintura, cadera, bíceps, muslos).
-- El sistema debe permitir registrar rutinas de ejercicios.
-- El sistema debe permitir registrar los pesos usados, series y repeticiones en cada ejercicio.
-- El sistema debe calcular automáticamente el IMC a partir del peso, altura y edad del usuario.
-
-### RF-03: Gamificación y Motivación
-- El sistema debe contar con un catálogo de logros desbloqueables dentro del gimnasio.
-- El sistema debe rastrear la racha de asistencia semanal del usuario.
-- El sistema debe permitir definir metas personales con barras de progreso y mensajes de motivación.
-
-### RF-04: Visualización de Datos
-- El sistema debe mostrar gráficas variadas del progreso del usuario (peso, medidas, asistencia).
-
-### RF-05: Tienda
-- El sistema debe mostrar un catálogo de artículos del gimnasio con precios e imágenes.
-- El sistema debe permitir agregar productos a un carrito de compras.
-- El sistema debe mostrar un historial de pedidos con estados.
-
-### RF-06: Perfil Personal
-- El sistema debe permitir a cada usuario personalizar su perfil (avatar, bio, información personal).
-- El perfil debe integrar estadísticas, logros, metas y rutinas.
-
-### RF-07: Comunicación Coach-Cliente *(Funcionalidad más importante)*
-- Los coaches deben poder chatear en tiempo real con sus clientes.
-- Los coaches deben poder asignar rutinas personalizadas a cada cliente.
-- Los coaches deben poder ver el progreso de sus clientes (medidas, entrenamientos, asistencia).
-- Los coaches deben poder comentar y dar retroalimentación sobre el progreso.
+### Objetivo General
+Implementar una aplicación web completa y segura que centralice en una base de datos relacional la gestión de suscripciones y tickets, el seguimiento físico (IMC, medidas, pesos y gráfica de progreso), la gamificación (logros, rachas y metas), la tienda oficial y la comunicación directa coach-cliente con asignación de rutinas.
 
 ---
 
-## Análisis Orientado a Objetos — Casos de Uso
+## Módulos y Funcionalidades (CRUD Completo)
 
-### Actores del Sistema
-| Actor | Descripción |
-|-------|------------|
-| **Cliente** | Usuario registrado que asiste al gimnasio |
-| **Coach** | Entrenador personal que guía a los clientes |
-| **Administrador** | Gestiona el sistema, usuarios, productos y suscripciones |
-
-### Casos de Uso Principales
-
-| ID | Caso de Uso | Actor(es) | Descripción |
-|----|------------|-----------|-------------|
-| CU-01 | Registrarse | Cliente | El usuario crea una cuenta proporcionando datos personales |
-| CU-02 | Iniciar Sesión | Cliente, Coach, Admin | Autenticación con correo y contraseña |
-| CU-03 | Ver/Editar Perfil | Cliente, Coach | Visualizar y modificar datos personales, avatar, bio |
-| CU-04 | Registrar Pago | Cliente, Admin | Registrar un pago de suscripción con comprobante |
-| CU-05 | Ver Ticket de Pago | Cliente | Visualizar ticket detallado de un pago |
-| CU-06 | Recibir Aviso de Vencimiento | Cliente | Notificación automática de suscripción próxima a vencer |
-| CU-07 | Registrar Medidas Corporales | Cliente | Ingresar medidas de pecho, cintura, cadera, bíceps, muslos |
-| CU-08 | Calcular IMC | Cliente | Cálculo automático basado en peso y altura |
-| CU-09 | Registrar Entrenamiento | Cliente | Registrar ejercicios realizados con peso, series, repeticiones |
-| CU-10 | Ver Rutina Asignada | Cliente | Consultar la rutina asignada por su coach |
-| CU-11 | Ver Progreso (Gráficas) | Cliente, Coach | Visualizar gráficas de evolución |
-| CU-12 | Registrar Asistencia | Cliente | Check-in diario en el gimnasio |
-| CU-13 | Ver Racha | Cliente | Consultar racha de asistencia semanal |
-| CU-14 | Desbloquear Logro | Cliente | Obtener logro al cumplir criterios |
-| CU-15 | Crear/Ver Metas | Cliente | Definir metas personales con objetivo numérico |
-| CU-16 | Navegar Tienda | Cliente | Explorar catálogo de productos |
-| CU-17 | Comprar Producto | Cliente | Agregar al carrito y realizar pedido |
-| CU-18 | Chatear con Coach | Cliente, Coach | Enviar y recibir mensajes en tiempo real |
-| CU-19 | Asignar Rutina | Coach | Crear y asignar rutina personalizada a un cliente |
-| CU-20 | Comentar Progreso | Coach | Dar retroalimentación sobre medidas o rendimiento del cliente |
+| Módulo | Archivo | Operaciones PHP + MySQL |
+| :--- | :--- | :--- |
+| **Inicio y Contacto** | `index.php` | Consulta planes desde MySQL (`SELECT`), cotizador interactivo JS y registro de mensajes de contacto (`INSERT` en `mensajes_contacto`). |
+| **Sistema de Acceso** | `login.php`, `registro.php`, `recuperar.php`, `logout.php` | Autenticación con `password_verify()`, **rate limiting** (bloqueo temporal tras 5 fallos), recuperación real con tokens SHA-256 (30 min), registro transaccional con QR único y cookies seguras (`HttpOnly`/`SameSite`/`Secure`). |
+| **Perfil, QR y Alertas** | `perfil.php` | Estadísticas reales, **Pase QR de acceso** (SVG puro), **subida segura de avatar** (`finfo` MIME), bandeja de notificaciones y edición de perfil (`UPDATE`). |
+| **Suscripción y Pagos** | `suscripcion.php` | Aviso automático de vencimiento, historial, consulta de tickets vía `GET`, **subida real de comprobantes (JPG/PNG/WEBP/PDF)** y renovación (`INSERT` + `UPDATE`). |
+| **Seguimiento Físico** | `seguimiento.php` | Calculadora IMC en vivo, gráfica visual de peso/IMC, vista de cliente para Coach (`GET ?cliente=ID`), registro (`INSERT`) y eliminación (`DELETE`) de medidas y entrenamientos. |
+| **Gamificación y Metas** | `logros.php` | Racha semanal con check-in diario (`UPDATE`), desbloqueo automático de logros en MySQL y CRUD completo de metas personales (`INSERT`, `SELECT`, `UPDATE`, `DELETE`). |
+| **Tienda y Pedidos** | `tienda.php` | Filtro por categoría/búsqueda (`GET` + ciclo JS en vivo), carrito en sesión PHP, confirmación transaccional con descuento de stock (`INSERT` + `UPDATE`) y cancelación de pedidos (`UPDATE`). |
+| **Chat Híbrido en Vivo** | `chat.php`, `api/chat_api.php` | Mensajería **asíncrona AJAX** (sin recargar) con **presencia en vivo**, doble check de lectura (`✓✓`), **mensaje programado de ausencia con cooldown anti-spam**, **botones rápidos híbridos** (*Ver rutina*, *Mi suscripción*, *Marcar urgente*) y **Panel del Coach** por rol. |
+| **Panel de Administración** | `admin.php`, `cron/revisar_vencimientos.php` | KPIs financieros, **Check-In QR en recepción** (valida membresía y suma racha), aprobación de comprobantes de pago, CRUD de inventario de tienda, alta de coaches y **Cron Job** de vencimientos para Railway. |
 
 ---
 
-## Responsabilidades de Desarrollo por Módulo
+## Estructura de Archivos y Carpetas
 
-| Módulo | Páginas HTML | Prioridad | Descripción |
-|--------|-------------|-----------|-------------|
-| **Autenticación** | login.html, registro.html | Alta | Login, registro, manejo de sesiones |
-| **Perfil** | perfil.html | Alta | Datos personales, avatar, estadísticas |
-| **Suscripciones** | suscripcion.html | Alta | Planes, pagos, tickets, avisos de vencimiento |
-| **Seguimiento Físico** | seguimiento.html | Alta | Medidas, IMC, rutinas, registro de entrenamientos |
-| **Gamificación** | logros.html | Media | Logros, rachas, metas personales, motivación |
-| **Tienda** | tienda.html | Media | Catálogo, carrito, pedidos |
-| **Chat Coach-Cliente** | chat.html | **Crítica** | Chat en tiempo real, panel de coach, asignación de rutinas |
-| **Página Principal** | index.html | Media | Landing page, precios, contacto |
-
----
-
-## Stack Tecnológico
-
-| Capa | Tecnología | Fase |
-|------|-----------|------|
-| Frontend | HTML5 + CSS3 + JavaScript (vanilla) | Actual (Entrega 1) |
-| Backend | PHP 8.2+ (puro, sin frameworks) | Futuro (Entrega 2+) |
-| Base de Datos | MySQL 8.0+ | Futuro (Entrega 2+) |
-| Chat Tiempo Real | Server-Sent Events (SSE) | Futuro (Entrega 2+) |
-| Despliegue | Netlify (frontend) / Railway (full stack) | Actual / Futuro |
-
----
-
-## Estructura de Archivos (Entrega 1)
-
-```
-rudos-gym/
-├── index.html              ← Página principal (landing)
-├── login.html              ← Inicio de sesión
-├── registro.html           ← Registro de usuario
-├── perfil.html             ← Perfil del usuario
-├── suscripcion.html        ← Suscripción y pagos
-├── seguimiento.html        ← Seguimiento físico
-├── logros.html             ← Logros y gamificación
-├── tienda.html             ← Tienda del gimnasio
-├── chat.html               ← Chat coach-cliente
+```text
+Proyecto Rudo's Gym/
+├── config/
+│   └── conexion.php                  ← Conexión PDO (compatible con XAMPP local y Railway)
+├── includes/
+│   ├── auth.php                      ← Sesiones, control de acceso, CSRF, XSS, IMC y logros
+│   ├── navbar.php                    ← Barra de navegación responsiva (Flexbox + menú móvil)
+│   └── footer.php                    ← Pie de página y carga de js/main.js
+├── database/
+│   └── rudos_gym.sql                 ← Esquema MySQL normalizado (21 tablas + datos demo)
 ├── css/
-│   └── styles.css          ← Hoja de estilos principal
+│   └── styles.css                    ← Estilos CSS3 puro (Flexbox, Grid y @media responsive)
+├── js/
+│   └── main.js                       ← Validaciones pre-envío, ciclos for, IMC y menú móvil
+├── img/
+│   ├── rudos-hero.jpg                ← Fotografía real del gimnasio
+│   └── rudos-logo.png                ← Logotipo oficial de Rudo's Gym
 ├── docs/
-│   └── casos-de-uso.md     ← Análisis de casos de uso
-├── README.md               ← Este archivo
-├── .gitignore              ← Archivos ignorados por Git
-└── netlify.toml            ← Configuración de despliegue
+│   ├── casos-de-uso.md               ← Análisis de 20 casos de uso
+│   ├── reporte_final_proyecto.md     ← Documento formal de entrega con portada y diccionario BD
+│   └── normalizacion_y_guia_exposicion.md
+├── index.php                         ← Página principal (pública)
+├── login.php                         ← Inicio de sesión (pública)
+├── registro.php                      ← Registro de atletas (pública)
+├── logout.php                        ← Cierre de sesión
+├── perfil.php                        ← Perfil y estadísticas (protegida)
+├── suscripcion.php                   ← Membresía, pagos y tickets (protegida)
+├── seguimiento.php                   ← IMC, medidas, gráfica y rutinas (protegida)
+├── logros.php                        ← Racha, logros y metas CRUD (protegida)
+├── tienda.php                        ← Catálogo, carrito y pedidos (protegida)
+├── chat.php                          ← Chat y Panel del Coach por rol (protegida)
+├── nixpacks.toml                     ← Configuración de despliegue PHP 8.2 en Railway
+└── README.md                         ← Documentación principal
 ```
 
 ---
 
-## Cómo Ejecutar el Proyecto
+## Cómo Instalar y Ejecutar el Proyecto
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/tu-usuario/rudos-gym.git
-   cd rudos-gym
+### Opción A: Entorno Local con XAMPP (Windows)
+1. Inicia **Apache** y **MySQL** en el Panel de Control de XAMPP.
+2. Abre `http://localhost/phpmyadmin`, crea una base de datos llamada **`rudos_gym`** e importa el archivo [`database/rudos_gym.sql`](file:///c:/Users/encis/Proyecto%20Rudo's%20Gym/database/rudos_gym.sql).
+3. Ejecuta el servidor PHP integrado desde la carpeta del proyecto (o copia la carpeta a `C:\xampp\htdocs\rudos-gym`):
+   ```powershell
+   & "C:\xampp\php\php.exe" -S localhost:8000
    ```
+4. Abre en tu navegador: `http://localhost:8000/index.php`.
 
-2. **Abrir en el navegador:**
-   - Abrir `index.html` directamente en el navegador, o
-   - Usar la extensión **Live Server** de Visual Studio Code
-
-3. **Despliegue en Netlify:**
-   - Conectar el repositorio de GitHub a Netlify
-   - El sitio se desplegará automáticamente
-
----
-
-## Propiedades CSS Utilizadas
-
-| Propiedad | Uso en el Proyecto |
-|-----------|-------------------|
-| `background-color` | Fondos de body, secciones, tarjetas, botones, inputs |
-| `background-image` | Patrón SVG en la sección hero |
-| `background-repeat` | Repetición del patrón en hero |
-| `background-position` | Posicionamiento del fondo hero |
-| `background-size` | Tamaño del patrón de fondo |
-| `background-attachment` | Fondo fijo (parallax) en hero |
-| `margin` / `margin-*` | Espaciado exterior en todos los elementos |
-| `padding` / `padding-*` | Espaciado interior en todos los elementos |
-| `width` | Ancho de tablas, inputs, imágenes |
-| `height` | Alto de imágenes, selects, barras de progreso |
-| `min-width` | Ancho mínimo de botones |
-| `max-width` | Ancho máximo de contenedores y formularios |
-| `min-height` | Alto mínimo de hero, textarea, chat |
-| `max-height` | Alto máximo de textarea, área de chat |
-| `border` | Bordes en tarjetas, inputs, botones, secciones |
-| `border-radius` | Esquinas redondeadas en botones, tarjetas, avatares |
-| `outline` | Contorno en inputs al hacer focus |
-| `box-sizing` | Modelo de caja border-box universal |
-| `color` | Colores de texto en toda la aplicación |
-| `text-align` | Alineación de texto (center, left, right) |
-| `text-transform` | Transformación a mayúsculas en títulos y botones |
-| `text-indent` | Sangría en citas motivacionales |
-| `letter-spacing` | Espaciado entre letras en headings y nav |
-| `line-height` | Interlineado en body y párrafos |
-| `text-shadow` | Sombras en títulos hero, estadísticas, rachas |
-
-## Etiquetas HTML Utilizadas
-
-| Etiqueta | Uso en el Proyecto |
-|----------|-------------------|
-| `<h1>` | Títulos principales de cada página |
-| `<h2>` | Subtítulos de secciones |
-| `<p>` | Párrafos de contenido, descripciones |
-| `<strong>` | Texto en negritas para énfasis |
-| `<em>` | Texto en cursiva para acentos (dorado) |
-| `<img>` | Avatares, logros, productos de tienda |
-| `<a>` | Navegación, links a tickets, enlaces entre páginas |
-| `<ul>` | Listas de features, ejercicios |
-| `<ol>` | Listas ordenadas de metas |
-| `<table>` | Navegación, layout de tarjetas, datos tabulares |
-| `<tr>` | Filas de tablas |
-| `<th>` | Encabezados de tablas de datos |
-| `<td>` | Celdas de tablas |
-| `<form>` | Formularios de login, registro, pagos, medidas, chat |
-| `<label>` | Etiquetas de campos de formulario |
-| `<input>` | Campos de texto, email, password, number, date, file |
-| `<textarea>` | Áreas de texto para bio, notas, mensajes |
-| `<select>` | Listas desplegables para género, planes, dificultad |
-| `<button>` | Botones de acción en formularios |
-| `<hr>` | Separadores horizontales entre secciones |
-| `<br>` | Saltos de línea en formularios |
+### Opción B: Despliegue en Railway (PHP + MySQL)
+1. Sube el proyecto a un repositorio en **GitHub**.
+2. En **Railway**, crea un nuevo proyecto y agrega dos servicios:
+   * **Servicio 1 (Base de datos):** *Add Service → Database → MySQL*. Importa [`database/rudos_gym_railway.sql`](file:///c:/Users/encis/Proyecto%20Rudo's%20Gym/database/rudos_gym_railway.sql) directamente en la base de datos `railway` (no incluye `CREATE DATABASE` ni `USE`).
+   * **Servicio 2 (Aplicación Web):** *Add Service → GitHub Repo* seleccionando este repositorio. Railway detectará automáticamente [`nixpacks.toml`](file:///c:/Users/encis/Proyecto%20Rudo's%20Gym/nixpacks.toml) y arrancará con [`router.php`](file:///c:/Users/encis/Proyecto%20Rudo's%20Gym/router.php) (que bloquea acceso a carpetas internas).
+3. En la pestaña **Variables** del servicio web, configura:
+   * `MYSQL_URL=${{MySQL.MYSQL_URL}}`
+   * `APP_TIMEZONE=America/Mexico_City`
+4. Genera el dominio público en *Settings → Networking → Generate Domain*.
 
 ---
 
-## Autor
+## Cuentas de Acceso (Datos de Prueba)
 
-Proyecto desarrollado como **Proyecto Integrador** para la materia de Desarrollo Web.
-
-**Gimnasio:** Rudo's Gym  
-**Año:** 2026
+| Rol | Usuario | Correo Electrónico | Contraseña | Código QR |
+| :--- | :--- | :--- | :--- | :--- |
+| **Atleta (Membresía Activa)** | Carlos Mendoza | `atleta@rudosgym.com` | `rudo123` | `RG-QR-ATLETA003` |
+| **Atleta (Periodo de Prueba)** | Ana García | `nuevo@rudosgym.com` | `rudo123` | `RG-QR-ATLETA004` |
+| **Coach (Panel de Entrenador)** | Coach Roberto | `coach@rudosgym.com` | `coach123` | `RG-QR-COACH001` |
+| **Administrador (Recepción/Admin)** | Dirección Admin | `admin@rudosgym.com` | `admin123` | `RG-QR-ADMIN007` |

@@ -29,3 +29,8 @@ public/uploads/*
 # Cache
 storage/cache/*
 !storage/cache/.gitkeep
+
+# Archivos subidos por usuarios en ejecución
+uploads/avatares/*
+uploads/comprobantes/*
+!uploads/.htaccess

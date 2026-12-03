@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Bloquear acceso directo por URL a carpetas y archivos internos sensibles
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|app|database|cron|docs|\.git)(/|$) - [F,L,NC]
+    RewriteRule \.(sql|md|toml|env|bak)$ - [F,L,NC]
+</IfModule>
